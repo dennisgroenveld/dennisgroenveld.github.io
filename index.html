@@ -203,6 +203,44 @@
 
         .card { max-width: 40rem; margin: 0 auto; }
 
+        /* "More below" arrow, lined up with the right edge of the menu */
+        .scroll-hint {
+            position: absolute;
+            right: max(clamp(1rem, 4vw, 2rem), calc((100% - 72rem) / 2 + 2rem));
+            bottom: clamp(1rem, 4vh, 2rem);
+            display: grid;
+            place-items: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border: 1px solid var(--accent);
+            border-radius: 999px;
+            color: var(--accent);
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .scroll-hint:hover { background: var(--fill); border-color: var(--fill); color: #fff; }
+
+        .scroll-hint svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: nudge 2s ease-in-out infinite;
+        }
+
+        @keyframes nudge {
+            0%, 100% { transform: translateY(-2px); }
+            50% { transform: translateY(3px); }
+        }
+
+        /* Phones: keep room for the arrow under the stacked links */
+        @media (max-width: 767px) {
+            .hero { padding-bottom: 5rem; }
+        }
+
         h1 {
             margin: 0 0 0.5rem;
             font-size: clamp(2.25rem, 7vw, 3.5rem);
@@ -382,6 +420,8 @@
             html { scroll-behavior: auto; }
             .links a, .site-nav li a { transition: none; }
             .links a:hover { transform: none; }
+            .scroll-hint { transition: none; }
+            .scroll-hint svg { animation: none; }
         }
     </style>
 </head>
@@ -435,6 +475,9 @@
                 </li>
             </ul>
             </div></div>
+            <a class="scroll-hint" href="#predictive-agile" aria-label="Continue to Predictive Agile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
         </section>
 
         <section id="predictive-agile" class="band light">
