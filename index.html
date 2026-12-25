@@ -430,7 +430,11 @@
             line-height: 1.3;
         }
 
-        .tiles .pass { background: #15803d; border-color: #15803d; color: #fff; } /* green = go */
+        /* Checkpoint outcomes: traffic light, plus blue for a change of scope */
+        .tiles .pass { background: #15803d; border-color: #15803d; color: #fff; }
+        .tiles .conditional { background: #facc15; border-color: #facc15; color: #111827; } /* dark text: white is unreadable on yellow */
+        .tiles .no-pass { background: var(--fill); border-color: var(--fill); color: #fff; }
+        .tiles .change-order { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 
         @media (max-width: 359px) {
             .tiles { grid-template-columns: 1fr; }
@@ -732,9 +736,9 @@
                 </dl>
                 <ul class="tiles" aria-label="Possible decisions">
                     <li class="pass">Pass</li>
-                    <li>Conditional pass</li>
-                    <li>No pass</li>
-                    <li>Change order required</li>
+                    <li class="conditional">Conditional pass</li>
+                    <li class="no-pass">No pass</li>
+                    <li class="change-order">Change order required</li>
                 </ul>
             </div>
         </section>
