@@ -397,6 +397,17 @@
         .item li::marker { color: var(--accent); }
         .item b { color: var(--ink); }
 
+        /* Define groups its deliverables: stacked by default, side by side on desktop */
+        .groups { display: grid; gap: 1.5rem 0.75rem; }
+        .group h4 {
+            margin: 0 0 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--accent);
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
         /* Card row, matching the social links */
         .tiles {
             list-style: none;
@@ -438,6 +449,15 @@
             .overview { grid-template-columns: 1.35fr 1fr; }
             .phase-head { grid-template-columns: 1fr 1fr; }
             .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+            /* Four columns shared by all groups; subgrid keeps the card rows level across them */
+            .groups { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0.75rem; }
+            .group { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+            .group.wide { grid-column: span 2; }
+            .group h4 { margin: 0; }
+            .group .cards { grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+            .group.wide .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #define { padding-block: clamp(3rem, 7vh, 6rem); } /* tallest section, so slightly tighter */
             .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
 
@@ -631,19 +651,34 @@
                         </div>
                     </div>
                 </div>
-                <dl class="cards">
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg>External kick-off</dt><dd>Launch with the client and agree ways of working, roles and escalation.</dd></div>
-                    <div class="item tall"><dt><svg class="icon" aria-hidden="true"><use href="#i-messages-square"/></svg>Workshops</dt><dd>Draw out requirements, constraints and edge cases. The workshops produce:<ul><li><b>User stories</b>, in a prioritised backlog</li><li><b>Acceptance criteria</b> for every story, specific enough to test</li></ul></dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg>Process flow</dt><dd>Map how the work runs today and where AI adds value.</dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg>Agent definition</dt><dd>Set each agent’s role, guardrails and when it hands over to a person.</dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Skills definition</dt><dd>Define the reusable skills each agent needs, and what triggers them.</dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg>MCP definition</dt><dd>List the systems agents connect to, how they sign in and what data they see.</dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg>Definition of ready</dt><dd>The bar a story clears before it enters a sprint.</dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Definition of done</dt><dd>The bar a story clears before it counts as complete.</dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg>Branching strategy</dt><dd>Agree how code changes are separated, reviewed and merged.</dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-chart-line"/></svg>First status report</dt><dd>Start the reporting rhythm: progress, risks and decisions needed.</dd></div>
-                    <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-users-round"/></svg>First steerco meeting</dt><dd>Start the governance rhythm with the client’s sponsors.</dd></div>
-                </dl>
+                <div class="groups">
+                    <div class="group">
+                        <h4>Align</h4>
+                        <dl class="cards three">
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg>External kick-off</dt><dd>Launch with the client and agree ways of working, roles and escalation.</dd></div>
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-chart-line"/></svg>First status report</dt><dd>Start the reporting rhythm: progress, risks and decisions needed.</dd></div>
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-users-round"/></svg>First steerco meeting</dt><dd>Start the governance rhythm with the client’s sponsors.</dd></div>
+                        </dl>
+                    </div>
+                    <div class="group wide">
+                        <h4>Specify</h4>
+                        <dl class="cards">
+                            <div class="item tall"><dt><svg class="icon" aria-hidden="true"><use href="#i-messages-square"/></svg>Workshops</dt><dd>Draw out requirements, constraints and edge cases. The workshops produce:<ul><li><b>User stories</b>, in a prioritised backlog</li><li><b>Acceptance criteria</b> for every story, specific enough to test</li></ul></dd></div>
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg>Process flow</dt><dd>Map how the work runs today and where AI adds value.</dd></div>
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg>Agent definition</dt><dd>Set each agent’s role, guardrails and when it hands over to a person.</dd></div>
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Skills definition</dt><dd>Define the reusable skills each agent needs, and what triggers them.</dd></div>
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg>MCP definition</dt><dd>List the systems agents connect to, how they sign in and what data they see.</dd></div>
+                        </dl>
+                    </div>
+                    <div class="group">
+                        <h4>Agree the rules</h4>
+                        <dl class="cards three">
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg>Definition of ready</dt><dd>The bar a story clears before it enters a sprint.</dd></div>
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Definition of done</dt><dd>The bar a story clears before it counts as complete.</dd></div>
+                            <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg>Branching strategy</dt><dd>Agree how code changes are separated, reviewed and merged.</dd></div>
+                        </dl>
+                    </div>
+                </div>
             </div>
         </section>
 
