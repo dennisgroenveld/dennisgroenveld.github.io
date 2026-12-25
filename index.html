@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dennis Groenveld - AI-Native Delivery Director</title>
-    <meta name="description" content="Dennis Groenveld leads complex IT programmes with AI built into how the work gets done, and spec-driven development as the default.">
+    <meta name="description" content="Dennis Groenveld leads complex IT programmes with AI built into how the work gets done, and spec-driven development as the default. Includes Predictive Agile, the method behind the projects.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Dark-only palette */
-        :root {
+        /*
+         * Two palettes. Each full-width band picks one with .dark or .light, and
+         * everything inside it reads the same variables. Bands alternate down the page.
+         */
+        .dark {
             --ink: #f3f4f6;
             --muted: #9ca3af;
             --line: #1f2937;
@@ -23,35 +26,125 @@
             color-scheme: dark;
         }
 
+        .light {
+            --ink: #111827;
+            --muted: #4b5563;
+            --line: #d5dae1;
+            --surface: #ffffff;
+            --bg: #f8fafc;
+            --accent: #cf2027; /* logo red, darkened slightly so small text stays readable */
+            --shadow: rgba(17, 24, 39, 0.08);
+            --grid: rgba(17, 24, 39, 0.05);
+            --glow: rgba(237, 50, 55, 0.12);
+            color-scheme: light;
+        }
+
+        :root {
+            --fill: #cf2027; /* solid red behind white text, same in both palettes */
+            --nav-height: 4rem;
+        }
+
         *, *::before, *::after { box-sizing: border-box; }
 
-        html, body { height: 100%; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+            background: #030712;
+        }
 
         body {
             margin: 0;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h2, h3, h4, p, dl, dd { margin: 0; }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        /* ---------- Menu ---------- */
+
+        .site-nav {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 10;
+            background: rgba(3, 7, 18, 0.82);
+            -webkit-backdrop-filter: blur(12px);
+                    backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .site-nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            height: var(--nav-height);
+        }
+
+        .site-nav img { display: block; height: 2.25rem; width: auto; }
+
+        .site-nav ul {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .site-nav li a {
+            display: block;
+            padding: 0.7rem 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .site-nav li:first-child a { color: var(--ink); font-weight: 700; }
+        .site-nav li a:hover { color: var(--accent); }
+
+        /* Phones: keep the main link; the diagram labels link to the phases */
+        @media (max-width: 767px) {
+            .site-nav li:not(:first-child) { display: none; }
+        }
+
+        /* ---------- Bands ---------- */
+
+        .band {
+            position: relative;
+            isolation: isolate; /* keeps the backdrop layers inside the band */
+            overflow: hidden;
+            padding: clamp(3.5rem, 8vw, 6rem) 0;
             color: var(--ink);
             background: var(--bg);
-            -webkit-font-smoothing: antialiased;
-            display: flex;
-            flex-direction: column;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 4vw, 2rem);
         }
 
         /*
-         * Decorative backdrop, fixed behind everything so it doesn't scroll:
+         * Decorative backdrop per band:
          *  ::before  translucent grid, masked so it fades out towards the edges
          *  ::after   soft red glow bleeding in from the top-left corner
          */
-        body::before,
-        body::after {
+        .band::before,
+        .band::after {
             content: "";
-            position: fixed;
+            position: absolute;
             inset: 0;
             z-index: -1;
             pointer-events: none;
         }
 
-        body::before {
+        .band::before {
             background-image:
                 linear-gradient(to right, var(--grid) 1px, transparent 1px),
                 linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
@@ -61,30 +154,22 @@
                     mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 100%);
         }
 
-        body::after {
+        .band::after {
             background: radial-gradient(circle at 0% 0%, var(--glow) 0, transparent clamp(20rem, 55vw, 38rem));
         }
 
-        /* Single centred column; fluid type and spacing scale between phone and desktop */
-        main {
-            flex: 1;
+        /* ---------- Intro ---------- */
+
+        /* Slightly short of full height, so the next band shows there is more below */
+        .hero {
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: clamp(2rem, 6vw, 5rem) 1rem;
+            min-height: 90vh;
+            min-height: 90svh;
+            padding-top: calc(var(--nav-height) + 2rem);
         }
 
-        .card {
-            width: 100%;
-            max-width: 40rem;
-        }
-
-        .logo {
-            display: block;
-            height: clamp(2.5rem, 8vw, 3.5rem);
-            width: auto;
-            margin-bottom: clamp(2rem, 6vw, 3rem);
-        }
+        .card { max-width: 40rem; }
 
         h1 {
             margin: 0 0 0.5rem;
@@ -151,25 +236,142 @@
             fill: currentColor;
         }
 
+        /* ---------- Predictive Agile ---------- */
+
+        .title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            text-wrap: balance;
+        }
+
+        .lead {
+            max-width: 40rem;
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .title + .lead { margin-top: 1.25rem; }
+
+        .overview {
+            display: grid;
+            gap: 1.5rem 3rem;
+            align-items: end;
+            margin-bottom: clamp(2.5rem, 6vw, 4rem);
+        }
+
+        .overview .role { margin-bottom: 0.75rem; }
+
+        /* Phase diagram: horizontal from tablet width up, vertical on phones */
+        .diagram svg { display: block; width: 100%; height: auto; }
+        .diagram .wide { display: none; }
+        .diagram .tall { max-width: 24rem; margin: 0 auto; }
+        .diagram text { fill: var(--ink); font-size: 20px; font-weight: 600; }
+        .diagram .b { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; }
+        .diagram .s { fill: var(--muted); font-size: 18px; font-weight: 500; }
+        .diagram .ln { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; }
+        .diagram .hair { stroke: var(--ink); stroke-width: 1.5; }
+        .diagram .st circle { fill: var(--bg); stroke: var(--ink); stroke-width: 7; }
+        .diagram .gate { fill: var(--fill); }
+        .diagram .gt { fill: #fff; font-size: 25px; font-weight: 800; }
+        .diagram a:hover .b { fill: var(--accent); }
+
+        /* Phase: summary on the left, deliverables on the right */
+        .phase { display: grid; gap: 2.5rem 4rem; align-items: start; }
+
+        .mode { margin-top: 0.6rem; font-weight: 700; color: var(--accent); }
+        .why { margin-top: 1rem; font-size: 1.15rem; line-height: 1.5; }
+        .criterion { margin-top: 1rem; color: var(--muted); }
+        .criterion b { display: block; color: var(--ink); }
+        .criteria { display: flex; flex-wrap: wrap; gap: 0 4rem; margin-top: 1rem; }
+
+        .deliverables { display: grid; gap: 0 2rem; }
+        .deliverables > div { border-top: 1px solid var(--line); padding: 0.9rem 0 1.15rem; }
+        .deliverables dt { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+        .deliverables dd { margin-top: 0.25rem; line-height: 1.5; color: var(--muted); }
+        .deliverables ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+        .deliverables li + li { margin-top: 0.25rem; }
+        .deliverables li::marker { color: var(--accent); }
+        .deliverables b { color: var(--ink); }
+
+        .reviews { display: grid; gap: 2rem; margin-top: 2.5rem; }
+        .reviews h4 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+        .reviews p { margin-top: 0.5rem; color: var(--muted); }
+
+        /* Card row, matching the social links */
+        .tiles {
+            list-style: none;
+            margin: 2.5rem 0 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tiles li {
+            display: flex;
+            align-items: center;
+            padding: 1.1rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 0.75rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .tiles .pass { background: var(--fill); border-color: var(--fill); color: #fff; }
+
+        @media (min-width: 640px) {
+            .deliverables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .deliverables .tall-item { grid-row: span 2; }
+            .diagram .wide { display: block; }
+            .diagram .tall { display: none; }
+            .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        @media (min-width: 900px) {
+            .overview { grid-template-columns: 1.35fr 1fr; }
+            .phase { grid-template-columns: 1fr 2fr; }
+            .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+
         footer {
             padding: 1.5rem 1rem;
             text-align: center;
             font-size: 0.85rem;
             color: var(--muted);
+            background: var(--bg);
+            border-top: 1px solid var(--line);
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .links a { transition: none; }
+            html { scroll-behavior: auto; }
+            .links a, .site-nav li a { transition: none; }
             .links a:hover { transform: none; }
         }
     </style>
 </head>
 <body>
 
-    <main>
-        <div class="card">
-            <img src="logo300onDark.png" alt="Saturday Rocks" class="logo">
+    <nav class="site-nav dark" aria-label="Main">
+        <div class="wrap">
+            <a href="#home"><img src="logo300onDark.png" alt="Saturday Rocks, home" width="300" height="108"></a>
+            <ul>
+                <li><a href="#predictive-agile">Predictive Agile</a></li>
+                <li><a href="#define">Define</a></li>
+                <li><a href="#design">Design</a></li>
+                <li><a href="#checkpoint">Checkpoint</a></li>
+                <li><a href="#build">Build</a></li>
+                <li><a href="#thrive">Thrive</a></li>
+            </ul>
+        </div>
+    </nav>
 
+    <main>
+        <section id="home" class="band dark hero">
+            <div class="wrap"><div class="card">
             <h1>Dennis Groenveld</h1>
             <p class="role">AI-Native Delivery Director</p>
 
@@ -199,17 +401,176 @@
                     </a>
                 </li>
             </ul>
-        </div>
+            </div></div>
+        </section>
+
+        <section id="predictive-agile" class="band light">
+            <div class="wrap">
+                <div class="overview">
+                    <div>
+                        <p class="role">Predictive Agile</p>
+                        <h2 class="title">Agree the spec, then build in sprints</h2>
+                    </div>
+                    <p class="lead">Predictive Agile is how I run projects, using spec-driven development. A phase is done when all its deliverables are done. Those deliverables are then the entry criteria for the next phase.</p>
+                </div>
+                <div class="diagram">
+                <svg class="wide" viewBox="0 0 1000 400" role="group" aria-label="A straight line runs through Define and Design to a gate called Checkpoint. After the gate the line loops through repeated build sprints, then runs on as Thrive.">
+                    <path class="hair" d="M20 60H500M580 60H980"/><text x="20" y="42">Predictive</text><text x="580" y="42">Iterative</text>
+                    <path class="ln" d="M20 270H590"/>
+                    <path class="ln" d="M590.0 270.0L602.0 269.2L613.7 267.0L625.0 263.2L635.6 258.2L645.3 251.8L653.9 244.4L661.3 236.1L667.3 227.2L671.9 217.7L674.9 208.0L676.5 198.3L676.5 188.8L675.1 179.9L672.3 171.6L668.2 164.2L663.1 157.8L657.1 152.8L650.4 149.0L643.3 146.8L635.9 146.0L628.5 146.8L621.3 149.0L614.6 152.8L608.6 157.8L603.5 164.2L599.5 171.6L596.7 179.9L595.2 188.8L595.3 198.3L596.8 208.0L599.9 217.7L604.4 227.2L610.4 236.1L617.8 244.4L626.4 251.8L636.1 258.2L646.7 263.2L658.0 267.0L669.7 269.2L681.7 270.0L693.7 269.2L705.5 267.0L716.8 263.2L727.4 258.2L737.0 251.8L745.7 244.4L753.0 236.1L759.0 227.2L763.6 217.7L766.7 208.0L768.2 198.3L768.2 188.8L766.8 179.9L764.0 171.6L760.0 164.2L754.9 157.8L748.9 152.8L742.2 149.0L735.0 146.8L727.6 146.0L720.2 146.8L713.0 149.0L706.3 152.8L700.3 157.8L695.2 164.2L691.2 171.6L688.4 179.9L687.0 188.8L687.0 198.3L688.5 208.0L691.6 217.7L696.2 227.2L702.2 236.1L709.5 244.4L718.2 251.8L727.9 258.2L738.4 263.2L749.7 267.0L761.5 269.2L773.5 270.0L785.5 269.2L797.2 267.0L808.5 263.2L819.1 258.2L828.8 251.8L837.4 244.4L844.8 236.1L850.8 227.2L855.3 217.7L858.4 208.0L859.9 198.3L860.0 188.8L858.5 179.9L855.7 171.6L851.7 164.2L846.6 157.8L840.6 152.8L833.9 149.0L826.7 146.8L819.3 146.0L811.9 146.8L804.8 149.0L798.1 152.8L792.1 157.8L787.0 164.2L782.9 171.6L780.1 179.9L778.7 188.8L778.7 198.3L780.3 208.0L783.3 217.7L787.9 227.2L793.9 236.1L801.3 244.4L809.9 251.8L819.6 258.2L830.2 263.2L841.5 267.0L853.2 269.2L865.2 270.0"/>
+                    <path class="ln" d="M865 270H968M950 250l20 20-20 20"/>
+                    <g class="st"><circle cx="120" cy="270" r="13"/><circle cx="370" cy="270" r="13"/></g>
+                    <a href="#checkpoint"><rect class="gate" rx="8" x="520" y="0" width="40" height="400"/><text class="gt" transform="translate(547 200) rotate(-90)" text-anchor="middle">Checkpoint</text></a>
+                    <g text-anchor="middle">
+                    <a href="#define"><text class="b" x="120" y="322">Define</text></a>
+                    <a href="#design"><text class="b" x="370" y="322">Design</text></a>
+                    <a href="#build"><text class="b" x="728" y="322">Build</text></a>
+                    <a href="#thrive"><text class="b" x="922" y="322">Thrive</text></a>
+                    <text class="s" x="120" y="350">Agreed stories</text><text class="s" x="370" y="350">Build-ready plan</text><text class="s" x="728" y="350">Repeats each sprint</text><text class="s" x="922" y="350">Ongoing care</text></g>
+                </svg>
+                <svg class="tall" viewBox="0 0 360 800" role="group" aria-label="Define and Design lead to a gate called Checkpoint, then repeated build sprints, then Thrive.">
+                    <path class="ln" d="M60 10V452"/>
+                    <path class="ln" d="M60.0 452.0L60.6 461.6L62.4 471.1L65.4 480.2L69.5 488.7L74.6 496.5L80.6 503.4L87.3 509.3L94.5 514.1L102.2 517.8L110.0 520.2L117.8 521.4L125.5 521.4L132.7 520.2L139.4 518.0L145.4 514.7L150.5 510.5L154.6 505.7L157.6 500.2L159.4 494.4L160.0 488.4L159.4 482.4L157.6 476.6L154.6 471.2L150.5 466.3L145.4 462.2L139.4 458.9L132.7 456.6L125.5 455.5L117.8 455.5L110.0 456.7L102.2 459.1L94.5 462.8L87.3 467.6L80.6 473.5L74.6 480.4L69.5 488.2L65.4 496.7L62.4 505.8L60.6 515.2L60.0 524.9L60.6 534.5L62.4 544.0L65.4 553.1L69.5 561.6L74.6 569.4L80.6 576.3L87.3 582.2L94.5 587.0L102.2 590.7L110.0 593.1L117.8 594.3L125.5 594.3L132.7 593.1L139.4 590.8L145.4 587.6L150.5 583.4L154.6 578.6L157.6 573.1L159.4 567.3L160.0 561.3L159.4 555.3L157.6 549.5L154.6 544.1L150.5 539.2L145.4 535.1L139.4 531.8L132.7 529.5L125.5 528.4L117.8 528.3L110.0 529.5L102.2 532.0L94.5 535.6L87.3 540.5L80.6 546.4L74.6 553.3L69.5 561.1L65.4 569.6L62.4 578.7L60.6 588.1L60.0 597.8L60.6 607.4L62.4 616.9L65.4 625.9L69.5 634.4L74.6 642.2L80.6 649.2L87.3 655.1L94.5 659.9L102.2 663.6L110.0 666.0L117.8 667.2L125.5 667.2L132.7 666.0L139.4 663.7L145.4 660.5L150.5 656.3L154.6 651.4L157.6 646.0L159.4 640.2L160.0 634.2L159.4 628.2L157.6 622.4L154.6 617.0L150.5 612.1L145.4 608.0L139.4 604.7L132.7 602.4L125.5 601.2L117.8 601.2L110.0 602.4L102.2 604.9L94.5 608.5L87.3 613.3L80.6 619.3L74.6 626.2L69.5 634.0L65.4 642.5L62.4 651.6L60.6 661.0L60.0 670.7"/>
+                    <path class="ln" d="M60 670V780M42 762l18 20 18-20"/>
+                    <g class="st"><circle cx="60" cy="90" r="12"/><circle cx="60" cy="230" r="12"/></g>
+                    <a href="#checkpoint"><rect class="gate" rx="8" x="0" y="350" width="360" height="48"/><text class="gt" x="100" y="382">Checkpoint</text></a>
+                    <a href="#define"><text class="b" x="100" y="88">Define</text></a><text class="s" x="100" y="112">Agreed stories</text>
+                    <a href="#design"><text class="b" x="100" y="228">Design</text></a><text class="s" x="100" y="252">Build-ready plan</text>
+                    <a href="#build"><text class="b" x="190" y="556">Build</text></a><text class="s" x="190" y="580">Repeats each sprint</text>
+                    <a href="#thrive"><text class="b" x="100" y="744">Thrive</text></a><text class="s" x="100" y="768">Ongoing care</text>
+                </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="define" class="band dark">
+            <div class="wrap phase">
+                <div>
+                    <h3 class="title">Define</h3>
+                    <p class="mode">Predictive</p>
+                    <p class="why">Workshops become stories the team can build against.</p>
+                    <p class="criterion"><b>To enter</b> The statement of work (SOW) is signed and the internal kick-off is complete.</p>
+                    <p class="criterion"><b>To leave</b> All Define deliverables are done.</p>
+                </div>
+                <dl class="deliverables">
+                    <div><dt>External kick-off</dt><dd>Launch with the client and agree ways of working, roles and escalation.</dd></div>
+                    <div class="tall-item"><dt>Workshops</dt><dd>Draw out requirements, constraints and edge cases. The workshops produce:<ul><li><b>User stories</b>, in a prioritised backlog</li><li><b>Acceptance criteria</b> for every story, specific enough to test</li></ul></dd></div>
+                    <div><dt>Process flow</dt><dd>Map how the work runs today and where AI adds value.</dd></div>
+                    <div><dt>Agent definition</dt><dd>Set each agent’s role, guardrails and when it hands over to a person.</dd></div>
+                    <div><dt>Skills definition</dt><dd>Define the reusable skills each agent needs, and what triggers them.</dd></div>
+                    <div><dt>MCP definition</dt><dd>List the systems agents connect to, how they sign in and what data they see.</dd></div>
+                    <div><dt>Definition of ready</dt><dd>The bar a story clears before it enters a sprint.</dd></div>
+                    <div><dt>Definition of done</dt><dd>The bar a story clears before it counts as complete.</dd></div>
+                    <div><dt>Branching strategy</dt><dd>Agree how code changes are separated, reviewed and merged.</dd></div>
+                    <div><dt>First status report</dt><dd>Start the reporting rhythm: progress, risks and decisions needed.</dd></div>
+                    <div><dt>First steerco meeting</dt><dd>Start the governance rhythm with the client’s sponsors.</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="design" class="band light">
+            <div class="wrap phase">
+                <div>
+                    <h3 class="title">Design</h3>
+                    <p class="mode">Predictive</p>
+                    <p class="why">The solution and the sprint plan are fixed.</p>
+                    <p class="criterion"><b>To enter</b> All Define deliverables are done.</p>
+                    <p class="criterion"><b>To leave</b> All Design deliverables are done. Only the proof of concept is optional.</p>
+                </div>
+                <dl class="deliverables">
+                    <div><dt>Final solution design</dt><dd>Lock what the solution does.</dd></div>
+                    <div><dt>Technical design</dt><dd>Specify data flows, infrastructure and integrations.</dd></div>
+                    <div><dt>Sprint plan</dt><dd>Split the work into sprints the team has capacity for.</dd></div>
+                    <div><dt>Dev tasks</dt><dd>Break stories into tasks AI can pick up and finish.</dd></div>
+                    <div><dt>Story refinement</dt><dd>Update stories as the design becomes clearer.</dd></div>
+                    <div><dt>Create UAT plan</dt><dd>Agree who tests, where, when and what counts as a pass.</dd></div>
+                    <div><dt>Proof of concept</dt><dd>Optional. Try an idea out before committing to it.</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="checkpoint" class="band dark">
+            <div class="wrap">
+                <h3 class="title">Checkpoint: go or no-go</h3>
+                <p class="lead">Exit criteria are met here, or the phase does not close. This is a decision, not a status update.</p>
+                <div class="criteria">
+                    <p class="criterion"><b>To enter</b> All Design deliverables are done.</p>
+                    <p class="criterion"><b>To leave</b> All three Checkpoint deliverables are done.</p>
+                </div>
+                <div class="reviews">
+                    <div>
+                        <h4>Story approval</h4>
+                        <p>The client signs off the stories going into build. Silence does not count as a yes.</p>
+                    </div>
+                    <div>
+                        <h4>Checkpoint review</h4>
+                        <p>Stories and definitions are compared with the signed scope, and any difference is flagged.</p>
+                    </div>
+                    <div>
+                        <h4>Healthcheck review</h4>
+                        <p>A separate look at the team, the client relationship and technical risk.</p>
+                    </div>
+                </div>
+                <ul class="tiles" aria-label="Possible decisions">
+                    <li class="pass">Pass</li>
+                    <li>Conditional pass</li>
+                    <li>No pass</li>
+                    <li>Change order required</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="build" class="band light">
+            <div class="wrap phase">
+                <div>
+                    <h3 class="title">Refine, build, test, deploy</h3>
+                    <p class="mode">Iterative</p>
+                    <p class="why">This phase repeats every sprint until release.</p>
+                    <p class="criterion"><b>To enter</b> All three Checkpoint deliverables are done.</p>
+                    <p class="criterion"><b>To leave</b> All eight deliverables are done.</p>
+                </div>
+                <dl class="deliverables">
+                    <div><dt>Configuration</dt><dd>Set up agents, skills and connectors to match the technical design.</dd></div>
+                    <div><dt>Development</dt><dd>Build the stories committed to the sprint.</dd></div>
+                    <div><dt>Unit tests</dt><dd>Check each component on its own.</dd></div>
+                    <div><dt>Automated tests</dt><dd>Protect what already works as the solution grows.</dd></div>
+                    <div><dt>Security checks</dt><dd>Confirm security and data handling before go-live.</dd></div>
+                    <div><dt>Testing</dt><dd>Run the full test cycle, including user acceptance testing.</dd></div>
+                    <div><dt>Defect management</dt><dd>Sort, prioritise and fix what testing finds.</dd></div>
+                    <div><dt>Documentation</dt><dd>Leave the client able to run and extend the solution.</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="thrive" class="band dark">
+            <div class="wrap">
+                <h3 class="title">Thrive</h3>
+                <p class="lead">Once the solution is live, the project can become a managed service. It keeps the live solution running and improving.</p>
+                <div class="criteria">
+                    <p class="criterion"><b>To enter</b> All eight build deliverables are done.</p>
+                    <p class="criterion"><b>To leave</b> Nothing. Thrive is ongoing.</p>
+                </div>
+                <ul class="tiles">
+                    <li>Keep it running</li>
+                    <li>Monitor accuracy</li>
+                    <li>Improve the model</li>
+                    <li>Service reviews</li>
+                    <li>Maintaining agents</li>
+                    <li>Maintaining skills</li>
+                    <li>Managing memory</li>
+                    <li>Maintaining connectors</li>
+                </ul>
+            </div>
+        </section>
     </main>
 
-    <footer>
+    <footer class="dark">
         &copy; <span id="year">2026</span> Dennis Groenveld
     </footer>
 
     <script>
         // Keep the copyright year current without document.write
         document.getElementById('year').textContent = new Date().getFullYear();
-
     </script>
 </body>
 </html>
