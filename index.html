@@ -69,9 +69,8 @@
             position: fixed;
             inset: 0 0 auto;
             z-index: 10;
-            background: rgba(3, 7, 18, 0.82);
-            -webkit-backdrop-filter: blur(12px);
-                    backdrop-filter: blur(12px);
+            height: var(--nav-height);
+            background: var(--bg); /* solid, so light sections never tint it */
             border-bottom: 1px solid var(--line);
         }
 
@@ -80,7 +79,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            height: var(--nav-height);
+            height: 100%;
         }
 
         .site-nav img { display: block; height: 2.25rem; width: auto; }
@@ -118,7 +117,7 @@
             position: relative;
             isolation: isolate; /* keeps the backdrop layers inside the band */
             overflow: hidden;
-            padding: clamp(3.5rem, 8vw, 6rem) 0;
+            padding: clamp(3.5rem, min(8vw, 9vh), 6rem) 0; /* tighter in short windows */
             color: var(--ink);
             background: var(--bg);
         }
@@ -156,6 +155,19 @@
 
         .band::after {
             background: radial-gradient(circle at 0% 0%, var(--glow) 0, transparent clamp(20rem, 55vw, 38rem));
+        }
+
+        /*
+         * Tablet and up: each section fills the window below the menu. It's a minimum,
+         * so longer sections grow instead of being cut off.
+         */
+        @media (min-width: 768px) {
+            .band {
+                display: flex;
+                align-items: center;
+                min-height: calc(100vh - var(--nav-height));
+                min-height: calc(100svh - var(--nav-height));
+            }
         }
 
         /* ---------- Intro ---------- */
