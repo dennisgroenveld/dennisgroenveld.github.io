@@ -430,7 +430,20 @@
             line-height: 1.3;
         }
 
-        .tiles .pass { background: #15803d; border-color: #15803d; color: #fff; } /* green = go */
+        /* Checkpoint outcomes: traffic-light border and dot, plus blue for a change of scope */
+        .tiles .outcome { border: 1.5px solid var(--status); }
+        .tiles .outcome::before {
+            content: "";
+            flex-shrink: 0;
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 50%;
+            background: var(--status);
+        }
+        .tiles .pass { --status: #22c55e; }
+        .tiles .conditional { --status: #facc15; }
+        .tiles .no-pass { --status: #ef4444; }
+        .tiles .change-order { --status: #3b82f6; }
 
         @media (max-width: 359px) {
             .tiles { grid-template-columns: 1fr; }
@@ -731,10 +744,10 @@
                     <div class="item"><dt><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg>Healthcheck review</dt><dd>A separate look at the team, the client relationship and technical risk.</dd></div>
                 </dl>
                 <ul class="tiles" aria-label="Possible decisions">
-                    <li class="pass">Pass</li>
-                    <li>Conditional pass</li>
-                    <li>No pass</li>
-                    <li>Change order required</li>
+                    <li class="outcome pass">Pass</li>
+                    <li class="outcome conditional">Conditional pass</li>
+                    <li class="outcome no-pass">No pass</li>
+                    <li class="outcome change-order">Change order required</li>
                 </ul>
             </div>
         </section>
