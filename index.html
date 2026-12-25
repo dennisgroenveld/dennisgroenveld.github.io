@@ -192,16 +192,16 @@
 
         /* ---------- Intro ---------- */
 
-        /* Slightly short of full height, so the next band shows there is more below */
+        /* Fills the window at every size; top padding offsets the fixed menu so the content centres below it */
         .hero {
             display: flex;
             align-items: center;
-            min-height: 90vh;
-            min-height: 90svh;
-            padding-top: calc(var(--nav-height) + 2rem);
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: calc(var(--nav-height) + 2rem) 0 2rem;
         }
 
-        .card { max-width: 40rem; }
+        .card { max-width: 40rem; margin: 0 auto; }
 
         h1 {
             margin: 0 0 0.5rem;
